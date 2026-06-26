@@ -1,0 +1,88 @@
+---
+description: Errors recurrents i regles d'or del projecte Synthétix SmartInvoice
+alwaysApply: true
+---
+
+# Synthétix SmartInvoice — regles d'or (no repetir errors)
+
+## 1. El JS viu dins un string triple-cometes de Python (`app.py`)
+`INTERFICIE_HTML = """ ... <script> ... </script> ... """`.
+
+- DINS d'strings JS de cometes simples, un `\n` literal de Python es
+  converteix en un SALT DE LÍNIA REAL i trenca TOT el `<script>` (cap botó
+  funciona). Escriu sempre `\\n` per als salts de línia dins missatges JS.
+- Després de tocar el JS, valida'l SEMPRE: extreu el `<script>` i fes
+  `node --check`. No et fiïs de `ast.parse` (només valida Python, no el JS).
+
+## 2. BOM a `app.py`
+Algunes edicions hi afegeixen un BOM (`\ufeff`) al principi. Python l'executa
+igualment, però `ast.parse(open(...).read())` peta. Comprova amb
+`open('app.py','rb').read()[:3] == b'\xef\xbb\xbf'` i elimina'l si cal.
+
+## 3. El login OAuth és BLOQUEJANT — mai dins la petició HTTP
+`run_local_server()` (Gmail) i `acquire_token_interactive()` (Outlook) bloquegen
+fins que l'usuari acaba el login (o per sempre si tanca el navegador).
+
+- Fes el login en un `threading.Thread` daemon, amb timeout
+  (`timeout_seconds` / `timeout` = 180s), i que el frontend consulti l'estat
+  amb polling (`/api/compte/connexio-estat`).
+- `desconnectar` i `canviar proveïdor` han d'invalidar el login en curs
+  (incrementant un token) perquè el botó no quedi penjat a "Connectant...".
+- Per obrir el navegador a Gmail usa `open_browser=True` (navegador per
+  defecte del sistema). Registrar un navegador concret (`browser="chrome"`)
+  pot fallar silenciosament i deixar el servidor local esperant per sempre.
+
+## 4. Rutes dels tokens — base dir consistent
+Tokens a `storage/db/` (arrel del projecte): `token.json` (Gmail),
+`outlook_token.json` (Outlook). Tots els mòduls han de resoldre `_BASE_DIR` a
+l'arrel. Vigila amb tokens creats a rutes equivocades (p.ex.
+`src/config/storage/db/`): l'app no els llegirà i semblarà desconnectada.
+
+## 5. Provar al navegador abans de donar res per bo
+Després de qualsevol canvi a la UI o al flux de compte, reprodueix-ho al
+navegador (recarrega amb `?v=N` per saltar la cache) i comprova que els botons
+responen i no hi ha errors a la consola.
+
+## 6. No esborrar dades de l'usuari sense motiu
+- En canviar de proveïdor o desconnectar: NO cridar `reiniciar_estat_compte()`.
+  L'estat (xecs) és per compte i ha de conservar-se per quan torni.
+- En connectar: NO esborrar el token OAuth abans que el login sigui correcte.
+  Usar `forçar_login_nou()` amb `prompt='select_account'`. Si l'usuari cancel·la,
+  la sessió anterior ha de seguir funcionant.
+- Cancel·lar login (`/api/compte/cancelar`) NO és el mateix que desconnectar.
+
+## 7. Els xecs 'descarregat' (p) només en descarregar PDFs
+`escanejarFactures()` (buscar) NO ha de marcar `p=true`. Només
+`processarTotElTrimestre()` o `processarFactura()` quan realment es descarreguen.
+
+## 8. `print()` amb caràcters Unicode peta a Windows (cp1252)
+La consola de Windows usa cp1252 per defecte. Un `print(f"... → ...")` (o ✅,
+fletxes, símbols) llança `UnicodeEncodeError: 'charmap' codec can't encode
+character '\u2192'` DINS del handler de descàrrega → el PDF es desa però la
+funció peta i es reporta "Error" / "no s'ha pogut descarregar". 
+
+- A l'inici d'`app.py` fem `sys.stdout/stderr.reconfigure(encoding='utf-8',
+  errors='replace')`. NO el treguis.
+- Evita símbols no-ASCII (→, ✅...) dins `print()` als serveis; usa `->`.
+
+## 9. Capçaleres MDN i Microsoft Graph + confirmació per mailto
+Graph REBUTJA (400) qualsevol `internetMessageHeaders` que no comenci per `x-`.
+`Disposition-Notification-To` / `Return-Receipt-To` NO es poden enviar via
+Graph. NO tornis a afegir aquestes capçaleres a `gestor_service.py`.
+
+Confirmació del gestor (xec 🤝) es fa de 3 maneres:
+- Botó "Confirmar recepció" (enllaç `mailto:`) DINS del correu HTML enviat. El
+  gestor el prem → s'obre una resposta amb subjecte `CONFIRMAT: [Factures] Lot
+  Documental {tri} / {any}` → l'envia → `mdn_service` la detecta i marca 'c'.
+  Funciona amb Gmail I Hotmail (és correu normal, sense capçaleres MDN).
+- Manual: botó "Rebut" (tot el trimestre) o icona 🤝 per fila.
+- `comprovarConfirmacionsSilenci()` s'executa SOL en obrir l'app (DOMContentLoaded)
+  perquè el xec aparegui sense prémer cap botó.
+`PREFIX_CONFIRMACIO = "CONFIRMAT:"` viu a `mdn_service.py`; `_PREFIXOS_MDN` ha
+d'incloure 'confirmat:' per detectar la resposta.
+
+## 10. Classes CSS: només existeix `.sx-btn`
+El botó primari amb gradient és `.sx-btn` (definida al `<style>`). NO usis
+`synth-btn-primary` ni cap altre nom: amb `text-white` i sense fons definit el
+botó queda INVISIBLE (en blanc). El comptador "Documents Localitzats" ha de
+reflectir els PDFs reals al disc (`/api/comptar-pdfs`), no els correus trobats.

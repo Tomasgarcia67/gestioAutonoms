@@ -1,0 +1,40 @@
+# ─── Secrets i credencials (MAI a GitHub) ───────────────────────────────
+.env
+*.env
+credentials.json
+client_secret*.json
+**/token*.json
+**/outlook_token*.json
+
+# ─── Dades de l'usuari: factures, PII, bases de dades, exports ───────────
+/storage/
+DadesCorreusMevesCorreu/
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Artefactes de build (regenerables, i poden contenir tokens) ─────────
+/build/
+/dist/
+
+# ─── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ─── Editor / SO ───────────────────────────────────────────────────────────
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ─── Còpies locals de treball (no formen part del projecte) ─────────────
+app - *.py
+app.vell
+appVa de puta*.py
+appwww.pyie
+*copy*.py
+*còpia*.py
+*- còpia*.py

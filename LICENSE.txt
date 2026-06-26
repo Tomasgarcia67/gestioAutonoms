@@ -1,0 +1,61 @@
+================================================================================
+                         SMARTINVOICE — LLICÈNCIA D'ÚS
+                         Versió 1.0  —  Tots els drets reservats
+================================================================================
+
+© 2026 [El teu nom o empresa]. Tots els drets reservats.
+
+AVÍS IMPORTANT: Llegiu atentament aquest acord de llicència abans d'instal·lar
+o fer servir SmartInvoice. En instal·lar, copiar o fer servir aquest programari,
+accepteu els termes d'aquesta llicència.
+
+--------------------------------------------------------------------------------
+1. CONCESSIÓ DE LLICÈNCIA
+--------------------------------------------------------------------------------
+Aquesta llicència us atorga el dret d'instal·lar i fer servir SmartInvoice
+en un (1) únic ordinador. Cada instal·lació addicional requereix una llicència
+independent.
+
+--------------------------------------------------------------------------------
+2. RESTRICCIONS
+--------------------------------------------------------------------------------
+Queda estrictament PROHIBIT, sense el consentiment previ i per escrit de
+l'autor:
+
+  a) Copiar, distribuir o redistribuir el programari o qualsevol part d'aquest.
+  b) Modificar, traduir, adaptar o crear obres derivades del programari.
+  c) Vendre, llogar, cedir o sublicenciar el programari a tercers.
+  d) Fer enginyeria inversa, descompilar o desassemblar el programari.
+  e) Eliminar o modificar qualsevol avís de copyright o marca registrada.
+
+--------------------------------------------------------------------------------
+3. PROPIETAT INTEL·LECTUAL
+--------------------------------------------------------------------------------
+SmartInvoice, incloent-hi tot el codi font, disseny, documentació i materials
+associats, és propietat exclusiva de [El teu nom o empresa] i està protegit per
+les lleis de propietat intel·lectual d'Espanya i els tractats internacionals de
+copyright.
+
+L'incompliment d'aquesta llicència pot constituir un delicte penal tipificat
+a l'article 270 i següents del Codi Penal espanyol, i pot donar lloc a accions
+civils i/o penals.
+
+--------------------------------------------------------------------------------
+4. EXCLUSIÓ DE GARANTIES
+--------------------------------------------------------------------------------
+El programari es proporciona "tal com és", sense garanties de cap tipus,
+expresses o implícites. L'autor no es fa responsable de cap dany directe,
+indirecte, accidental o consequencial derivat de l'ús d'aquest programari.
+
+--------------------------------------------------------------------------------
+5. CONTACTE
+--------------------------------------------------------------------------------
+Per a llicències addicionals, suport o consultes legals:
+
+  Correu:   [el_teu_correu@empresa.cat]
+  Web:      https://www.elteuweb.cat
+
+================================================================================
+Copyright © 2026 [El teu nom o empresa]. Tots els drets reservats.
+SmartInvoice és una marca registrada de [El teu nom o empresa].
+================================================================================
